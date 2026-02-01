@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lotofácil</title>
+<style>
+body {
+  font-family: -apple-system;
+  background: #0f172a;
+  color: white;
+  text-align: center;
+  padding: 20px;
+}
+button {
+  background: #22c55e;
+  border: none;
+  padding: 18px;
+  font-size: 20px;
+  border-radius: 12px;
+  width: 100%;
+  margin-top: 15px;
+  font-weight: bold;
+}
+#nums {
+  font-size: 22px;
+  margin: 20px 0;
+}
+.info {
+  margin-top: 8px;
+}
+</style>
+</head>
+
+<body>
+<h1>🎯 Lotofácil</h1>
+<p>1 toque = 1 jogo</p>
+
+<button onclick="gerar()">GERAR JOGO</button>
+<button onclick="copiar()">📋 COPIAR</button>
+
+<div id="nums">—</div>
+<div class="info" id="pares"></div>
+<div class="info" id="soma"></div>
+
+<script>
+let ultimo = [];
+
+function gerar() {
+  let n = [];
+  while (n.length < 15) {
+    let r = Math.floor(Math.random() * 25) + 1;
+    if (!n.includes(r)) n.push(r);
+  }
+  n.sort((a,b)=>a-b);
+  ultimo = n;
+
+  document.getElementById("nums").innerText = n.join(" - ");
+
+  let p = n.filter(x=>x%2===0).length;
+  document.getElementById("pares").innerText =
+    "Pares: " + p + " | Ímpares: " + (15-p);
+
+  let s = n.reduce((a,b)=>a+b,0);
+  document.getElementById("soma").innerText =
+    "Soma: " + s;
+}
+
+function copiar() {
+  if (!ultimo.length) return;
+  navigator.clipboard.writeText(ultimo.join(" "));
+  alert("Copiado!");
+}
+</script>
+</body>
+</html>
